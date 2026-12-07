@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 15
     continue-on-error: true
     steps:
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: "22" }
       - name: Baixar guia mi.tv (iptv-org/epg)
         run: |
@@ -28,7 +28,7 @@ jobs:
           npm install --ignore-scripts --no-audit --no-fund
           mkdir -p ../mitv
           npm run grab --silent -- --channels=sites/mi.tv/mi.tv_br.channels.xml --days=4 --maxConnections=8 --timeout=20000 --output=../mitv/guide.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: mitv
           path: mitv/guide.xml
@@ -40,11 +40,11 @@ jobs:
     outputs:
       publish: ${{ steps.build.outputs.publish }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: mitv
@@ -57,14 +57,14 @@ jobs:
           XTREAM_PASS: ${{ secrets.XTREAM_PASS }}
           M3U4U_EPG_URL: ${{ secrets.M3U4U_EPG_URL }}
         run: python scripts/build_epg.py
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: steps.build.outputs.publish == 'true'
         with:
           path: docs
       # Avisos: abre/atualiza/fecha issues (label epg-alerta). O GitHub envia e-mail ao abrir.
       - name: Avisos por issue
         if: always()
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           BUILD_OUTCOME: ${{ steps.build.outcome }}
         with:
@@ -127,4 +127,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
