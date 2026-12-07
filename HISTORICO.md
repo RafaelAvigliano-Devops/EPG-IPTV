@@ -110,3 +110,5 @@ Fechou a issue do HBO+ (→ iptv-epg-br 76%); consenso trocou 5 canais (HBO+, HG
 - Provedor sem EPG (`state.fontes.provedor.curta=19`, 0 canais usados): a cobertura caiu de 1.162 para 781; issue #32 aberta — é do provedor, não do script.
 - Issues abertas após os runs: #32 (provedor), #28 (ESPN 5 × 6), #13 (5 canais de baixa concordância).
 - Runs `41740881311` e `41741285255` verdes nos 3 jobs.
+
+- **(07/12/2026) Open-EPG removido:** as 7 URLs `open-epg.com/files/brazilN.xml.gz` passaram a dar 404 (issues #68–#73 `fonte-fora-open-epg-*`). Removidas `open-epg-1/2/3/4/6/7` de `sources` e `fontes_curtas_ok`. O consenso perde 6 votos (sobram 7 fontes). Conferir `report.txt` (favoritos sem grade, SAUDE DAS FONTES) após a próxima execução; as issues fecham sozinhas.
